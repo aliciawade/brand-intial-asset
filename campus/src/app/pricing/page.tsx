@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { brand, tierById } from "@/lib/brand";
 import { sampleCourse } from "@/lib/catalog";
 import { formatMoney } from "@/lib/format";
+import { safeLog } from "@/lib/text";
 import { getViewer } from "@/lib/viewer";
 
 export const metadata: Metadata = { title: "Pricing" };
 
 export default async function PricingPage() {
-  const [viewer, sample] = await Promise.all([getViewer(), sampleCourse()]);
+  let viewer = null;
+  let sample = null;
+  try {
+    [viewer, sample] = await Promise.all([getViewer(), sampleCourse()]);
+  } catch (error) {
+    console.error(safeLog(error));
+  }
   return (
     <section className="stack">
       <div className="section-head">
