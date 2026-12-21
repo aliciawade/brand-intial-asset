@@ -17,12 +17,13 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   let viewer = null;
+  let ready = true;
   try {
     await ensureSeed();
     viewer = await getViewer();
   } catch (error) {
     console.error(safeLog(error));
-    viewer = null;
+    ready = false;
   }
 
   const style = {
@@ -39,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body style={style}>
         <Shell viewer={viewer}>
-          {children}
+          {ready ? children : <p className="alert">The campus is temporarily unavailable.</p>}
         </Shell>
       </body>
     </html>
